@@ -1,0 +1,85 @@
+﻿@model Book
+
+@{
+    ViewData["Title"] = "Test";
+    int x = 0;
+    Layout = "";
+    List<int> lst = new List<int>() { 1, 2, 3, 4, 5 };
+}
+
+<h2>Test</h2>
+
+@try
+{
+    x = 5 / x;
+}
+catch (Exception ex)
+{
+    <div><span>@ex.Message</span></div>
+}
+finally
+{
+    <p>Finally was executed</p>
+}
+
+
+@* @foreach(var item in lst)
+{
+    <div><span>@item.ToString()</span></div>
+} *@
+
+
+
+@* @do
+{
+    <div><span>@x.ToString()</span></div>
+    x++;
+} while (x < 3); *@
+
+
+
+@* @for (int i = 0; i < 3; i++)
+{
+    <div><span>@i.ToString()</span></div>
+} *@
+
+
+
+@* @switch (x)
+{=
+    case -1:
+        <div><span>the value of x is lower than zero</span></div>
+        break;
+    case 0:
+        <div><span>the value of x is zero</span></div>
+        break;
+    default:
+        <div><span>the value of x is not zero</span></div>
+        break;
+} *@
+
+
+
+@* @if (x < 0)
+{
+    <div><span>the value of x is lower than zero</span></div>
+}
+else if (x == 0)
+{
+    <div><span>the value of x is zero</span></div>
+}
+else
+{
+    <div><span>the value of x is greater than zero</span></div>
+} *@
+
+
+
+@* @{
+    int x = 0;
+    <div><span>@Model.Title</span></div>
+    <div><span>@DateTime.Now</span></div>
+    <div><span>@@Model.Title</span></div>
+    <div><span>@ViewBag.BookName</span></div>
+    <div><span>@x.ToString()</span></div>
+} *@
